@@ -1,0 +1,544 @@
+import { useMemo, useState } from "react";
+import { Wrench, ShieldCheck, Phone, MapPin, Clock3, Car, Gauge, BatteryCharging, CircleHelp, Star, Menu, X, CheckCircle2 } from "lucide-react";
+
+export default function FullyFunctionalAutoRepairServiceWebsite() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    vehicle: "",
+    service: "Oil Change",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const services = useMemo(
+    () => [
+      {
+        icon: <Wrench className="h-6 w-6" />,
+        title: "Brake Repair",
+        text: "Pads, rotors, calipers, fluid service, inspections, and complete braking-system repair for most makes and models.",
+      },
+      {
+        icon: <Gauge className="h-6 w-6" />,
+        title: "Diagnostics",
+        text: "Check engine light scans, drivability issues, electrical troubleshooting, and honest repair recommendations.",
+      },
+      {
+        icon: <Car className="h-6 w-6" />,
+        title: "Routine Maintenance",
+        text: "Oil changes, tune-ups, filters, fluid flushes, belts, hoses, and manufacturer-scheduled maintenance.",
+      },
+      {
+        icon: <BatteryCharging className="h-6 w-6" />,
+        title: "Battery & Electrical",
+        text: "Battery testing and replacement, alternators, starters, and charging-system inspection.",
+      },
+      {
+        icon: <ShieldCheck className="h-6 w-6" />,
+        title: "Suspension & Steering",
+        text: "Shocks, struts, tie rods, ball joints, and ride-quality repairs to keep your vehicle stable and safe.",
+      },
+      {
+        icon: <CheckCircle2 className="h-6 w-6" />,
+        title: "Fleet Service",
+        text: "Reliable maintenance and quick-turn repairs for small business fleets, vans, and work vehicles.",
+      },
+    ],
+    []
+  );
+
+  const faqs = [
+    {
+      q: "Do you work on all vehicle brands?",
+      a: "Yes. Apex Auto Garage services most domestic, Asian, and European vehicles, including light-duty trucks and SUVs.",
+    },
+    {
+      q: "Do I need an appointment?",
+      a: "Appointments are recommended, but we do accept many same-day visits based on availability and repair type.",
+    },
+    {
+      q: "Do you offer warranties?",
+      a: "Yes. Most qualifying repairs include a 24-month / 24,000-mile limited warranty for added peace of mind.",
+    },
+    {
+      q: "Can I get an estimate before repairs begin?",
+      a: "Absolutely. We provide clear, itemized estimates before work starts so there are no surprises.",
+    },
+  ];
+
+  const testimonials = [
+    {
+      name: "Melissa R.",
+      quote:
+        "They explained my repair in a way I actually understood, sent photos of the issue, and had my SUV back the same day.",
+    },
+    {
+      name: "Andre T.",
+      quote:
+        "Fast, fair, and professional. This feels like the kind of neighborhood shop people stick with for years.",
+    },
+    {
+      name: "Jordan P.",
+      quote:
+        "I came in for a check engine light and expected a huge bill. They found a smaller issue and saved me money.",
+    },
+  ];
+
+  const galleryImages = [
+    {
+      title: "Front Desk & Waiting Area",
+      src: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80",
+    },
+    {
+      title: "Technician at Work",
+      src: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=80",
+    },
+    {
+      title: "Service Bay",
+      src: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+    },
+    {
+      title: "Vehicle Inspection",
+      src: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1200&q=80",
+    },
+  ];
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const navItems = [
+    { label: "Services", href: "#services" },
+    { label: "Why Us", href: "#why-us" },
+    { label: "Reviews", href: "#reviews" },
+    { label: "FAQs", href: "#faqs" },
+    { label: "Contact", href: "#contact" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-slate-950 shadow-lg">
+              <Wrench className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="text-lg font-bold tracking-tight">Apex Auto Garage</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-slate-400">Repair • Maintenance • Diagnostics</div>
+            </div>
+          </div>
+
+          <nav className="hidden items-center gap-8 md:flex">
+            {navItems.map((item) => (
+              <a key={item.label} href={item.href} className="text-sm text-slate-300 transition hover:text-white">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden md:block">
+            <a
+              href="#booking"
+              className="rounded-2xl bg-orange-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
+            >
+              Book Service
+            </a>
+          </div>
+
+          <button
+            onClick={() => setMobileOpen((s) => !s)}
+            className="rounded-xl border border-white/10 p-2 md:hidden"
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        {mobileOpen && (
+          <div className="border-t border-white/10 bg-slate-950 md:hidden">
+            <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="text-sm text-slate-300"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a
+                href="#booking"
+                className="mt-2 rounded-2xl bg-orange-500 px-5 py-3 text-center text-sm font-semibold text-slate-950"
+                onClick={() => setMobileOpen(false)}
+              >
+                Book Service
+              </a>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <section className="relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.2),transparent_25%),radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.16),transparent_28%)]" />
+        <div className="relative mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
+          <div className="flex flex-col justify-center">
+            <div className="mb-5 inline-flex w-fit rounded-full border border-orange-400/30 bg-orange-400/10 px-4 py-1 text-sm font-medium text-orange-300">
+              Family-Owned Since 2011
+            </div>
+            <h1 className="max-w-2xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
+              Honest auto repair built around speed, trust, and clear communication.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+              Apex Auto Garage is a fictional full-service repair shop website designed for practice. It includes realistic service pages, trust-building copy, calls to action, and an interactive booking form you can customize for real client projects.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#booking"
+                className="rounded-2xl bg-orange-500 px-6 py-3 text-base font-semibold text-slate-950 shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5"
+              >
+                Schedule an Appointment
+              </a>
+              <a
+                href="#services"
+                className="rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-base font-semibold text-white transition hover:bg-white/10"
+              >
+                Explore Services
+              </a>
+            </div>
+
+            <div className="mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="text-2xl font-bold">4.9★</div>
+                <div className="mt-1 text-sm text-slate-300">Avg. Rating</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="text-2xl font-bold">5k+</div>
+                <div className="mt-1 text-sm text-slate-300">Cars Serviced</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="text-2xl font-bold">24/24k</div>
+                <div className="mt-1 text-sm text-slate-300">Warranty</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="text-2xl font-bold">Same-Day</div>
+                <div className="mt-1 text-sm text-slate-300">Many Repairs</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 shadow-2xl shadow-black/30">
+              <img
+                src="https://images.unsplash.com/photo-1613214150384-60f3f92f8b8f?auto=format&fit=crop&w=1400&q=80"
+                alt="Auto repair shop interior"
+                className="h-[420px] w-full object-cover"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5">
+                <img
+                  src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=900&q=80"
+                  alt="Mechanic repairing a vehicle"
+                  className="h-40 w-full object-cover"
+                />
+              </div>
+              <div className="rounded-[1.5rem] border border-white/10 bg-slate-900 p-6">
+                <div className="mb-4 text-sm text-slate-400">Featured Offer</div>
+                <div className="text-2xl font-bold">Complete Vehicle Inspection</div>
+                <div className="mt-4 inline-flex rounded-full bg-orange-400/10 px-3 py-1 text-sm font-semibold text-orange-300">$89</div>
+                <p className="mt-4 text-sm leading-6 text-slate-300">
+                  Brakes, battery, tires, fluids, belts, and scan-tool review with photo-backed findings.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">Shop photos</div>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">A visual gallery that makes the site feel client-ready.</h2>
+          </div>
+          <div className="text-slate-400">Stock images you can replace later with real business photos</div>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {galleryImages.map((image) => (
+            <div key={image.title} className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5">
+              <img src={image.src} alt={image.title} className="h-64 w-full object-cover transition duration-300 hover:scale-105" />
+              <div className="p-4">
+                <div className="font-semibold">{image.title}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 bg-slate-900/60">
+        <div className="mx-auto grid max-w-7xl gap-4 px-6 py-6 text-sm text-slate-300 lg:grid-cols-4 lg:px-8">
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+            <Phone className="h-5 w-5 text-orange-300" />
+            <span>(555) 312-8841</span>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+            <MapPin className="h-5 w-5 text-orange-300" />
+            <span>1480 Westbrook Ave, Oak Ridge, IL</span>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+            <Clock3 className="h-5 w-5 text-orange-300" />
+            <span>Mon–Fri 7:30 AM–6 PM • Sat 8 AM–2 PM</span>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+            <ShieldCheck className="h-5 w-5 text-orange-300" />
+            <span>Certified Techs • Transparent Estimates</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+        <div className="max-w-2xl">
+          <div className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">Services</div>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">A complete service menu built like a real shop website.</h2>
+          <p className="mt-4 text-slate-300">
+            This practice site is structured to feel client-ready, with realistic sections that can easily be repurposed for an actual small business.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {services.map((service) => (
+            <div key={service.title} className="rounded-[1.5rem] border border-white/10 bg-white/5 p-6 transition hover:-translate-y-1 hover:bg-white/[0.07]">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-400/10 text-orange-300">
+                {service.icon}
+              </div>
+              <h3 className="text-xl font-semibold">{service.title}</h3>
+              <p className="mt-3 leading-7 text-slate-300">{service.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="why-us" className="border-y border-white/10 bg-white/[0.03]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-2 lg:px-8">
+          <div>
+            <div className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">Why choose Apex</div>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Built to earn trust before the customer ever walks in.</h2>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {[
+                "Clear estimates before any repair begins",
+                "Digital inspections with photos and notes",
+                "Friendly explanations without pushy upselling",
+                "Fast turnaround on common repairs",
+                "Warranty-backed work for peace of mind",
+                "Comfortable waiting area with Wi-Fi and coffee",
+              ].map((item) => (
+                <div key={item} className="rounded-2xl border border-white/10 bg-slate-950/80 p-4 text-slate-200">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-8">
+            <div className="text-sm text-slate-400">What makes this site useful for practice</div>
+            <div className="mt-6 space-y-5 text-slate-200">
+              <div>
+                <div className="font-semibold">Conversion-focused layout</div>
+                <p className="mt-1 text-slate-300">Hero CTA, contact bar, social proof, FAQs, and a booking form are all positioned to mimic a real service business funnel.</p>
+              </div>
+              <div>
+                <div className="font-semibold">Easy to customize</div>
+                <p className="mt-1 text-slate-300">Swap in a real company name, phone number, photos, and service list without having to rebuild the structure.</p>
+              </div>
+              <div>
+                <div className="font-semibold">Responsive by default</div>
+                <p className="mt-1 text-slate-300">The site adapts to desktop and mobile with a working mobile menu and stacked sections.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">Customer reviews</div>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Social proof that feels authentic.</h2>
+          </div>
+          <div className="flex items-center gap-2 text-slate-400">
+            <Star className="h-4 w-4 fill-current" /> Fictional testimonials for design practice
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <div key={testimonial.name} className="rounded-[1.5rem] border border-white/10 bg-white/5 p-6">
+              <div className="text-lg text-orange-300">★★★★★</div>
+              <p className="mt-4 leading-7 text-slate-300">“{testimonial.quote}”</p>
+              <div className="mt-6 font-semibold text-white">{testimonial.name}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="faqs" className="border-y border-white/10 bg-slate-900/50">
+        <div className="mx-auto max-w-5xl px-6 py-20 lg:px-8">
+          <div className="text-center">
+            <div className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">FAQs</div>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Answers customers often want before they call.</h2>
+          </div>
+
+          <div className="mt-12 grid gap-5">
+            {faqs.map((faq) => (
+              <div key={faq.q} className="rounded-[1.5rem] border border-white/10 bg-white/5 p-6">
+                <div className="flex items-start gap-3">
+                  <CircleHelp className="mt-1 h-5 w-5 text-orange-300" />
+                  <div>
+                    <h3 className="text-lg font-semibold">{faq.q}</h3>
+                    <p className="mt-2 leading-7 text-slate-300">{faq.a}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="booking" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+        <div className="grid gap-8 rounded-[2rem] border border-white/10 bg-gradient-to-r from-orange-500/10 via-slate-900 to-blue-500/10 p-8 lg:grid-cols-[1fr_1fr] lg:p-10">
+          <div>
+            <div className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">Request service</div>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">A working booking form for your practice project.</h2>
+            <p className="mt-4 max-w-2xl text-slate-300">
+              This form is interactive inside the preview. Right now it simulates a successful request. Later, you can connect it to Formspree, Netlify Forms, EmailJS, or a custom backend.
+            </p>
+
+            <div className="mt-8 space-y-4 text-slate-300">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="mt-1 h-5 w-5 text-orange-300" />
+                <span>Use it to practice layout, field design, validation ideas, and thank-you states.</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="mt-1 h-5 w-5 text-orange-300" />
+                <span>Swap in a real CRM, email service, or scheduler once you’re ready to publish a client version.</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/80 p-6">
+            {submitted ? (
+              <div className="flex h-full flex-col justify-center rounded-2xl border border-orange-400/20 bg-orange-400/5 p-6">
+                <div className="flex items-center gap-3 text-orange-300">
+                  <CheckCircle2 className="h-6 w-6" />
+                  <div className="text-xl font-semibold">Request Received</div>
+                </div>
+                <p className="mt-4 leading-7 text-slate-300">
+                  Thanks, {form.name || "there"}. Your fictional service request has been submitted successfully. In a real version, this would send the details to the shop by email or dashboard.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  required
+                  placeholder="Full name"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none placeholder:text-slate-500"
+                />
+                <input
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  required
+                  placeholder="Phone number"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none placeholder:text-slate-500"
+                />
+                <input
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="Email address"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none placeholder:text-slate-500"
+                />
+                <input
+                  name="vehicle"
+                  value={form.vehicle}
+                  onChange={handleChange}
+                  placeholder="Vehicle (example: 2018 Honda Accord)"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none placeholder:text-slate-500"
+                />
+                <select
+                  name="service"
+                  value={form.service}
+                  onChange={handleChange}
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none"
+                >
+                  <option>Oil Change</option>
+                  <option>Brake Repair</option>
+                  <option>Diagnostics</option>
+                  <option>Battery Service</option>
+                  <option>Suspension Repair</option>
+                  <option>Fleet Service</option>
+                </select>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  rows={4}
+                  placeholder="Tell us what’s going on with the vehicle"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none placeholder:text-slate-500"
+                />
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-orange-500 px-4 py-3 font-semibold text-slate-950 transition hover:-translate-y-0.5"
+                >
+                  Submit Request
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="border-t border-white/10 bg-slate-900/40">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-16 lg:grid-cols-3 lg:px-8">
+          <div>
+            <div className="mb-3 text-xl font-bold">Apex Auto Garage</div>
+            <p className="max-w-sm leading-7 text-slate-300">
+              A fictional local repair shop website concept built for hands-on website-building practice and future client adaptation.
+            </p>
+          </div>
+          <div>
+            <div className="font-semibold">Contact</div>
+            <div className="mt-4 space-y-3 text-slate-300">
+              <div>(555) 312-8841</div>
+              <div>service@apexautogarage.com</div>
+              <div>1480 Westbrook Ave, Oak Ridge, IL 60500</div>
+            </div>
+          </div>
+          <div>
+            <div className="font-semibold">Hours</div>
+            <div className="mt-4 space-y-3 text-slate-300">
+              <div>Monday–Friday: 7:30 AM – 6:00 PM</div>
+              <div>Saturday: 8:00 AM – 2:00 PM</div>
+              <div>Sunday: Closed</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
